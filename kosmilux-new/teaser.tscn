@@ -1,0 +1,269 @@
+[gd_scene format=3 uid="uid://d4eun7ybpqny4"]
+
+[ext_resource type="Script" uid="uid://bhq71qtebv0tr" path="res://stages/test.gd" id="1_351ds"]
+[ext_resource type="AudioStream" uid="uid://dvp61wl08ov3g" path="res://sound/Music/the sexy zap.mp3" id="2_12rh0"]
+[ext_resource type="PackedScene" uid="uid://dgwrlxtkvl7ge" path="res://players/player.tscn" id="3_krup4"]
+[ext_resource type="Material" uid="uid://1eivemlg3eb0" path="res://3d shader.tres" id="4_7cypq"]
+[ext_resource type="Texture2D" uid="uid://3xf6us7b1l6x" path="res://assets/MISC/PlatformFG.png" id="4_12rh0"]
+[ext_resource type="Texture2D" uid="uid://brwslwn2qkth2" path="res://assets/MISC/Sky.png" id="5_hakwr"]
+[ext_resource type="Texture2D" uid="uid://digex2qxuruu0" path="res://assets/MISC/Mountains2.png" id="6_3c535"]
+[ext_resource type="Texture2D" uid="uid://ci4c2bn05djce" path="res://assets/MISC/Mountain1.png" id="7_7cypq"]
+[ext_resource type="Texture2D" uid="uid://bhiy2vpe5tr0p" path="res://assets/Clouds1.png" id="8_yo5c7"]
+[ext_resource type="Shader" uid="uid://crcphuweiv3ed" path="res://water.gdshader" id="9_8glov"]
+[ext_resource type="Texture2D" uid="uid://t3rvq03bou66" path="res://assets/MISC/Ocean.png" id="9_rlu6y"]
+[ext_resource type="Texture2D" uid="uid://cqkafpmfnnhj8" path="res://assets/MISC/Reflection but I dont like it so maybe dont use it.png" id="10_y5erf"]
+[ext_resource type="Texture2D" uid="uid://dsgc70q64ky4c" path="res://assets/MISC/Island1.png" id="11_50ko8"]
+[ext_resource type="Shader" uid="uid://dyruw422sn36l" path="res://cloud.gdshader" id="14_3c535"]
+[ext_resource type="Shader" uid="uid://bmhu76o60tb5s" path="res://sun stuff.gdshader" id="14_hakwr"]
+[ext_resource type="Shader" uid="uid://30yaavcmxppl" path="res://stuff.gdshader" id="16_3c535"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_krup4"]
+shader = ExtResource("9_8glov")
+shader_parameter/speed = 1.5
+shader_parameter/frequency = 35.0
+shader_parameter/amplitude = 0.006
+shader_parameter/foam_color = Color(1, 0.96, 0.86, 0.92)
+shader_parameter/foam_shadow_color = Color(0.85, 0.45, 0.18, 0.45)
+shader_parameter/foam_scale = 16.0
+shader_parameter/foam_amount = 0.38
+shader_parameter/shore_foam_height = 0.06
+shader_parameter/sun_position_x = 0.38
+shader_parameter/sun_glint_color = Color(1, 0.95, 0.65, 1)
+shader_parameter/sun_reflection_strength = 0.65
+shader_parameter/wave_shading = 0.16
+shader_parameter/seam_blend_width = 0.15
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h3048"]
+shader = ExtResource("9_8glov")
+shader_parameter/speed = 1.1
+shader_parameter/frequency = 28.0
+shader_parameter/amplitude = 0.007
+shader_parameter/foam_color = Color(1, 0.96, 0.86, 0.92)
+shader_parameter/foam_shadow_color = Color(0.85, 0.45, 0.18, 0.45)
+shader_parameter/foam_scale = 16.0
+shader_parameter/foam_amount = 0.38
+shader_parameter/shore_foam_height = 0.06
+shader_parameter/sun_position_x = 0.38
+shader_parameter/sun_glint_color = Color(1, 0.95, 0.65, 1)
+shader_parameter/sun_reflection_strength = 0.65
+shader_parameter/wave_shading = 0.16
+shader_parameter/seam_blend_width = 0.44999998807907
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hakwr"]
+shader = ExtResource("14_3c535")
+shader_parameter/cloud_texture = ExtResource("8_yo5c7")
+shader_parameter/scroll_speed = 0.02
+shader_parameter/seam_blend_width = 0.12
+shader_parameter/morph_speed = 0.2
+shader_parameter/morph_strength = 0.006
+shader_parameter/sun_position = Vector2(0.55, 0.45)
+shader_parameter/sun_glow_color = Color(1, 0.88, 0.55, 1)
+shader_parameter/sun_scatter_strength = 0.65
+shader_parameter/underside_shadow = Color(0.68, 0.38, 0.38, 1)
+shader_parameter/shadow_depth = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_12rh0"]
+shader = ExtResource("14_hakwr")
+shader_parameter/sun_position = Vector2(0.45, 0.34)
+shader_parameter/aspect_ratio = 1.777
+shader_parameter/core_color = Color(1, 0.94, 0.68, 1)
+shader_parameter/ring_color = Color(0.65, 0.92, 1, 1)
+shader_parameter/inner_glow_color = Color(0.45, 0.85, 1, 1)
+shader_parameter/flare_intensity = 0.38
+shader_parameter/hex_rotation = 0.25
+shader_parameter/rainbow_strength = 0.25
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3c535"]
+shader = ExtResource("16_3c535")
+shader_parameter/night_mix = 0.0
+shader_parameter/night_sky_top = Color(0.03, 0.06, 0.16, 1)
+shader_parameter/night_sky_horizon = Color(0.1, 0.2, 0.42, 1)
+shader_parameter/night_water_color = Color(0.04, 0.14, 0.34, 1)
+shader_parameter/moonlight_tint = Color(0.55, 0.72, 1, 1)
+shader_parameter/horizon_y = 0.56
+shader_parameter/darkness = 0.48
+shader_parameter/star_density = 65.0
+shader_parameter/star_brightness = 1.1
+shader_parameter/twinkle_speed = 3.0
+
+[node name="Node2D" type="Node2D" unique_id=1761552941]
+script = ExtResource("1_351ds")
+current_theme = ExtResource("2_12rh0")
+
+[node name="player" parent="." unique_id=490315535 instance=ExtResource("3_krup4")]
+top_level = true
+position = Vector2(-32, 336)
+scale = Vector2(4, 4)
+floor_snap_length = 32.0
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1341078493]
+top_level = true
+position = Vector2(599, 216)
+scale = Vector2(1.3750815, 1.3750815)
+lock_rotation = true
+freeze = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RigidBody2D" unique_id=1243946477]
+position = Vector2(50.99994, 27.999989)
+scale = Vector2(0.50636333, 0.50636333)
+polygon = PackedVector2Array(-1229.5566, 262.09985, -1011.25714, 283.64258, -893.49023, 316.67474, -774.28723, 310.93005, -673.7545, 295.13202, -451.14636, 244.86572, -324, 192, -242, 162, -196, 146, -182, 144, -166, 192, -148, 212, -164, 232, -180, 230, -198, 242, -212, 242, -230, 254, -280, 294, -318, 310, -358, 332, -410, 352, -444, 382, -516, 450, -620.6158, 583.8045, -1781.0503, 582.36835, -1777.3999, 256.25937)
+
+[node name="thing" type="Sprite2D" parent="RigidBody2D" unique_id=1340741533]
+top_level = true
+material = ExtResource("4_7cypq")
+position = Vector2(693, 242)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("4_12rh0")
+
+[node name="Node" type="Node2D" parent="." unique_id=1093289611]
+visible = false
+position = Vector2(-1, 0)
+scale = Vector2(0.25, 0.25)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node" unique_id=396121083]
+scale = Vector2(2, 2)
+texture = ExtResource("5_hakwr")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Node" unique_id=1499555179]
+position = Vector2(432, -28)
+scale = Vector2(2, 2)
+texture = ExtResource("6_3c535")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Node" unique_id=587489910]
+position = Vector2(-552, 80)
+scale = Vector2(2, 2)
+texture = ExtResource("7_7cypq")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Node" unique_id=661134877]
+material = SubResource("ShaderMaterial_krup4")
+position = Vector2(-4.0000005, -24.000004)
+scale = Vector2(2.5856194, 2.3177435)
+texture = ExtResource("9_rlu6y")
+
+[node name="Sprite2D6" type="Sprite2D" parent="Node" unique_id=474723354]
+position = Vector2(-0.00048828125, -0.00012207031)
+scale = Vector2(1.9999999, 1.9999999)
+texture = ExtResource("10_y5erf")
+
+[node name="Sprite2D7" type="Sprite2D" parent="Node" unique_id=1452835324]
+position = Vector2(-0.00048828125, -0.00012207031)
+scale = Vector2(1.9999999, 1.9999999)
+texture = ExtResource("11_50ko8")
+
+[node name="Parallax2D" type="Parallax2D" parent="Node" unique_id=1279051514]
+repeat_size = Vector2(3840, 0)
+autoscroll = Vector2(50, 0)
+repeat_times = 99
+
+[node name="Sprite2D4" type="Sprite2D" parent="Node/Parallax2D" unique_id=133639475]
+scale = Vector2(2, 2)
+texture = ExtResource("8_yo5c7")
+
+[node name="Node2" type="Node2D" parent="." unique_id=466953806]
+position = Vector2(576.00006, 325)
+scale = Vector2(0.3, 0.3)
+
+[node name="BG" type="Parallax2D" parent="Node2" unique_id=887545400]
+z_index = -2
+texture_filter = 1
+scale = Vector2(2, 2)
+scroll_scale = Vector2(0.1, 0.1)
+repeat_size = Vector2(1920, 0)
+repeat_times = 9
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2/BG" unique_id=899972724]
+texture = ExtResource("5_hakwr")
+
+[node name="mountain2" type="Parallax2D" parent="Node2" unique_id=825758421]
+z_index = -2
+texture_filter = 1
+scale = Vector2(4, 4)
+scroll_scale = Vector2(0.2, 0.2)
+scroll_offset = Vector2(-7090, 183.33333)
+repeat_size = Vector2(1920, 0)
+repeat_times = 9
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2/mountain2" unique_id=942127964]
+material = ExtResource("4_7cypq")
+position = Vector2(-0.027908325, 0.06251526)
+scale = Vector2(0.4998842, 0.49988422)
+texture = ExtResource("6_3c535")
+
+[node name="mountains" type="Parallax2D" parent="Node2" unique_id=560564586]
+z_index = -2
+texture_filter = 1
+scale = Vector2(2, 2)
+scroll_scale = Vector2(0.35, 0.35)
+scroll_offset = Vector2(-400, 143.33333)
+repeat_size = Vector2(1920, 0)
+repeat_times = 9
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2/mountains" unique_id=1830435051]
+material = ExtResource("4_7cypq")
+position = Vector2(14.999899, -61.666664)
+texture = ExtResource("7_7cypq")
+
+[node name="Ocean" type="Parallax2D" parent="Node2" unique_id=1588315721]
+z_index = -2
+texture_filter = 1
+scale = Vector2(2, 2)
+scroll_scale = Vector2(0.7, 0.7)
+repeat_size = Vector2(1920, 0)
+repeat_times = 9
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2/Ocean" unique_id=1674666885]
+material = SubResource("ShaderMaterial_h3048")
+texture = ExtResource("9_rlu6y")
+
+[node name="reflection" type="Parallax2D" parent="Node2" unique_id=397549053]
+z_index = -2
+scroll_scale = Vector2(0.5, 0.5)
+scroll_offset = Vector2(46.666664, 66.666664)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2/reflection" unique_id=873782003]
+material = ExtResource("4_7cypq")
+position = Vector2(-0.00048828125, -0.00012207031)
+scale = Vector2(1.9999999, 1.9999999)
+texture = ExtResource("10_y5erf")
+
+[node name="island" type="Parallax2D" parent="Node2/reflection" unique_id=1163190539]
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2/reflection/island" unique_id=2014737734]
+material = ExtResource("4_7cypq")
+position = Vector2(-0.00048828125, 0)
+scale = Vector2(1.9999999, 1.9999999)
+texture = ExtResource("11_50ko8")
+
+[node name="cloud" type="Parallax2D" parent="Node2" unique_id=814619193]
+scroll_scale = Vector2(0.3, 0.1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2/cloud" unique_id=105974002]
+material = SubResource("ShaderMaterial_hakwr")
+position = Vector2(0, -23.33313)
+scale = Vector2(2, 2)
+texture = ExtResource("8_yo5c7")
+region_rect = Rect2(0, 0, 1920, 1080)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Node2" unique_id=1060354994]
+follow_viewport_enabled = true
+
+[node name="ColorRect" type="ColorRect" parent="Node2/CanvasLayer" unique_id=2065288944]
+material = SubResource("ShaderMaterial_12rh0")
+anchors_preset = -1
+anchor_left = -0.18055555
+anchor_top = -0.32098764
+anchor_right = 0.10763889
+anchor_bottom = -0.046296295
+offset_left = 743.0
+offset_top = 416.0
+offset_right = 783.0
+offset_bottom = 456.0
+metadata/_edit_use_anchors_ = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1525788153]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=836710452]
+material = SubResource("ShaderMaterial_3c535")
+offset_left = -97.0
+offset_right = 1172.0
+offset_bottom = 684.0

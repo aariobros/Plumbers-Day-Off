@@ -1,0 +1,418 @@
+[gd_scene format=3 uid="uid://dgwrlxtkvl7ge"]
+
+[ext_resource type="Texture2D" uid="uid://b1hbbqun8ssns" path="res://assets/Zappy updated animations June 2025/Misc/0019.png" id="1_3v157"]
+[ext_resource type="Script" uid="uid://btprb74g1jwie" path="res://players/player.gd" id="1_tj2vx"]
+[ext_resource type="PackedScene" uid="uid://ce60fy3qqgajh" path="res://ui/healthbar.tscn" id="1_wu7mp"]
+[ext_resource type="PackedScene" uid="uid://dbm1xivtc0e6p" path="res://ui/coincounter.tscn" id="2_60y4r"]
+[ext_resource type="Texture2D" uid="uid://d15bam7xkkgm2" path="res://assets/Zappy updated animations June 2025/Run 5/0000.png" id="2_o21jn"]
+[ext_resource type="Texture2D" uid="uid://dnmatqeb0f1td" path="res://assets/Zappy updated animations June 2025/Run 5/0007.png" id="3_usyf7"]
+[ext_resource type="Texture2D" uid="uid://8nnogvycqwpi" path="res://assets/Zappy updated animations June 2025/Misc/0020.png" id="4_3btoa"]
+[ext_resource type="Texture2D" uid="uid://cmn2hvek2uk7d" path="res://assets/Zappy updated animations June 2025/Previous 11-08-2024/ZappyTestWalk-1.png" id="5_h3048"]
+[ext_resource type="Texture2D" uid="uid://dk6lcglh6cfcs" path="res://assets/Zappy updated animations June 2025/Previous 11-08-2024/ZappyTestWalk-2.png" id="6_tj2vx"]
+[ext_resource type="Texture2D" uid="uid://c5wwxdt3uwia6" path="res://assets/Zappy updated animations June 2025/Run 4/0000.png" id="6_u77mp"]
+[ext_resource type="Texture2D" uid="uid://38urldt35nkr" path="res://assets/Zappy updated animations June 2025/Run 4/0001.png" id="7_h3048"]
+[ext_resource type="Texture2D" uid="uid://cws8fj6lldoog" path="res://assets/Zappy updated animations June 2025/Previous 11-08-2024/ZappyTestWalk-3.png" id="7_io46m"]
+[ext_resource type="Texture2D" uid="uid://brna4dnkiy0m0" path="res://assets/Zappy updated animations June 2025/Run 4/0002.png" id="8_tj2vx"]
+[ext_resource type="Texture2D" uid="uid://e04l2abtk0ds" path="res://assets/Zappy updated animations June 2025/Run 4/0003.png" id="9_io46m"]
+[ext_resource type="Texture2D" uid="uid://cm4ufgogoengv" path="res://assets/Zappy updated animations June 2025/Run 4/0004.png" id="10_xsmmf"]
+[ext_resource type="Texture2D" uid="uid://2ysfcq54psi3" path="res://assets/Zappy updated animations June 2025/Run 4/0005.png" id="11_d8ncb"]
+[ext_resource type="Texture2D" uid="uid://b2srm14fxdweo" path="res://assets/Zappy updated animations June 2025/Run 4/0006.png" id="12_yt1d0"]
+[ext_resource type="Texture2D" uid="uid://bkjeaf7x2gr5f" path="res://assets/Zappy updated animations June 2025/Run 4/0007.png" id="13_gcdo1"]
+[ext_resource type="Texture2D" uid="uid://ik2sq1c57d5n" path="res://assets/Zappy updated animations June 2025/Run 4/0008.png" id="14_0fq5p"]
+[ext_resource type="Texture2D" uid="uid://d6b8tigatu58" path="res://assets/Zappy updated animations June 2025/Run 3/0000.png" id="15_lvhub"]
+[ext_resource type="Texture2D" uid="uid://b0sr8v30b8s3i" path="res://assets/Zappy updated animations June 2025/Run 3/0001.png" id="16_jg5hy"]
+[ext_resource type="Texture2D" uid="uid://b7qo60vpa1iwf" path="res://assets/Zappy updated animations June 2025/Run 3/0002.png" id="17_5bflu"]
+[ext_resource type="Texture2D" uid="uid://dy14ju8h1y7v6" path="res://assets/Zappy updated animations June 2025/Run 3/0003.png" id="18_uhocq"]
+[ext_resource type="Texture2D" uid="uid://cngktqo4k64ni" path="res://assets/Zappy updated animations June 2025/Run 3/0004.png" id="19_5f6ik"]
+[ext_resource type="Texture2D" uid="uid://das7otu456x36" path="res://assets/Zappy updated animations June 2025/Run 3/0005.png" id="20_asmc5"]
+[ext_resource type="Texture2D" uid="uid://cn7pvakhc2thn" path="res://assets/Zappy updated animations June 2025/Run 3/0006.png" id="21_ogkuq"]
+[ext_resource type="Texture2D" uid="uid://gvv300am1kw8" path="res://assets/Zappy updated animations June 2025/Run 3/0007.png" id="22_dg3ee"]
+[ext_resource type="Texture2D" uid="uid://bb6anpvk3qdon" path="res://assets/Zappy updated animations June 2025/Previous 11-08-2024/ZappyTestWalk-4.png" id="25_xsmmf"]
+[ext_resource type="Texture2D" uid="uid://bhunsteaxeqw7" path="res://assets/Zappy updated animations June 2025/Previous 11-08-2024/ZappyTestWalk-5.png" id="26_d8ncb"]
+[ext_resource type="Texture2D" uid="uid://c0kpxqfa61s3l" path="res://assets/Zappy updated animations June 2025/Previous 11-08-2024/ZappyTestWalk-6.png" id="27_yt1d0"]
+[ext_resource type="Texture2D" uid="uid://dm2wq1ajs0r0r" path="res://assets/Zappy updated animations June 2025/Walk/0011.png" id="28_ccw1n"]
+[ext_resource type="Texture2D" uid="uid://ssjnso08efou" path="res://assets/Zappy updated animations June 2025/Previous 11-08-2024/ZappyTestWalk-7.png" id="28_gcdo1"]
+[ext_resource type="Texture2D" uid="uid://0ag4j18ksymp" path="res://assets/Zappy updated animations June 2025/Previous 11-08-2024/ZappyTestWalk-8.png" id="29_0fq5p"]
+[ext_resource type="Texture2D" uid="uid://7os167yxruym" path="res://assets/Zappy updated animations June 2025/Previous 11-08-2024/ZappyTestWalk-9.png" id="30_lvhub"]
+[ext_resource type="Texture2D" uid="uid://bmav5facvunj4" path="res://assets/Zappy updated animations June 2025/Previous 11-08-2024/ZappyTestWalk-10.png" id="31_jg5hy"]
+[ext_resource type="Texture2D" uid="uid://dvi3g5475r41y" path="res://assets/Zappy updated animations June 2025/Previous 11-08-2024/ZappyTestWalk-11.png" id="32_5bflu"]
+[ext_resource type="Texture2D" uid="uid://by5v0h0n2gmyk" path="res://assets/Zappy updated animations June 2025/Previous 11-08-2024/ZappyTestWalk-12.png" id="33_uhocq"]
+
+[sub_resource type="GDScript" id="GDScript_4flbx"]
+script/source = "extends Camera2D
+
+@export_group(\"Horizontal - Sonic CD Style\")
+@export var LOOK_AHEAD_DISTANCE := 140.0
+@export var LOOK_AHEAD_SPEED := 2.5
+@export var MIN_SPEED_TO_LEAD := 100.0
+
+@export_group(\"Vertical - SMW Style\")
+@export var VERT_SMOOTH_SPEED := 4.0
+@export var VERT_DEADZONE := 40.0 # Camera won't move if player stays within this Y range
+
+@onready var player: CharacterBody2D = get_parent()
+var target_offset_x := 0.0
+var target_y := 0.0
+var frozen := false # freeze camera on death
+
+@export_group(\"Hit shake\")
+@export var max_shake: float = 10.0
+@export var shake_fade: float = 10.0
+var _shake_strength = max_shake
+
+#var desired_offset = character_body_2d.velocity
+var min_offset = -200
+var max_offset = 200
+# Called when the node enters the scene tree for the first time.
+func trigger_shake()-> void:
+	_shake_strength = max_shake
+
+func _ready() -> void:
+	top_level = true # detach from player movement
+	global_position = player.global_position
+	target_y = player.global_position.y
+
+	# connect to player death/respawn signals
+	player.connect(\"player_died\", Callable(self, \"_on_player_died\"))
+	player.connect(\"player_respawned\", Callable(self, \"_on_player_respawned\"))
+
+func _on_player_died() -> void:
+	# freeze camera
+	frozen = true
+
+func _on_player_respawned() -> void:
+	# unfreeze camera
+	frozen = false
+
+func _process(delta: float) -> void:
+	if frozen: 
+		return
+
+	# HORIZONTAL (SONIC CD style - snappy shift)
+	var desired_lead := 0.0
+	if abs(player.velocity.x) > MIN_SPEED_TO_LEAD:
+		desired_lead = player.facing * LOOK_AHEAD_DISTANCE
+	
+	# Use weight-based lerp properly (clamp factor between 0 and 1)
+	var h_weight := clampf(LOOK_AHEAD_SPEED * delta, 0.0, 1.0)
+	target_offset_x = lerpf(target_offset_x, desired_lead, h_weight)
+
+	# VERTICAL (SMW style)
+	var vertical_diff = player.global_position.y - target_y
+	if abs(vertical_diff) > VERT_DEADZONE:
+		target_y = player.global_position.y - (sign(vertical_diff) * VERT_DEADZONE)
+	
+	var v_weight := clampf(VERT_SMOOTH_SPEED * delta, 0.0, 1.0)
+	var final_y = lerpf(global_position.y, target_y, v_weight)
+
+	global_position = Vector2(
+		player.global_position.x + target_offset_x,
+		final_y
+	)
+
+	# HIT SHAKE (reset offset cleanly each frame)
+	offset = Vector2.ZERO
+	if _shake_strength > 0.0:
+		offset = Vector2(
+			randf_range(-_shake_strength, _shake_strength),
+			randf_range(-_shake_strength, _shake_strength)
+		)
+		_shake_strength = lerpf(_shake_strength, 0.0, clampf(shake_fade * delta, 0.0, 1.0))
+"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_onrkg"]
+radius = 3.5
+height = 18.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n7ghd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_3v157")
+}],
+"loop": 1,
+"name": &"bonk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_3v157")
+}],
+"loop": 1,
+"name": &"crouch",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_usyf7")
+}],
+"loop": 1,
+"name": &"dash",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_o21jn")
+}],
+"loop": 1,
+"name": &"die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_3btoa")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_3btoa")
+}],
+"loop": 1,
+"name": &"gp_fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_3v157")
+}],
+"loop": 1,
+"name": &"gp_stall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_3btoa")
+}],
+"loop": 1,
+"name": &"hurt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_h3048")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_tj2vx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_io46m")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_3btoa")
+}],
+"loop": 0,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_3btoa")
+}],
+"loop": 1,
+"name": &"p-speed jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_u77mp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_h3048")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_tj2vx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_io46m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_xsmmf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_d8ncb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_yt1d0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_gcdo1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_0fq5p")
+}],
+"loop": 1,
+"name": &"p-speed run",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_lvhub")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_jg5hy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_5bflu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_uhocq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_5f6ik")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_asmc5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_ogkuq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_dg3ee")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_3btoa")
+}],
+"loop": 1,
+"name": &"skid",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("25_xsmmf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_d8ncb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_yt1d0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_gcdo1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_0fq5p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_lvhub")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_jg5hy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_5bflu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_uhocq")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_ccw1n")
+}],
+"loop": 1,
+"name": &"wall_slide",
+"speed": 5.0
+}]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1007483482 groups=["Player"]]
+floor_constant_speed = true
+floor_block_on_wall = false
+floor_max_angle = 1.553343
+floor_snap_length = 12.0
+safe_margin = 0.16
+script = ExtResource("1_tj2vx")
+WALK_SPEED = 250.0
+TOP_SPEED = 400.0
+SPEED_LIMIT = 1000.0
+ACCEL = 200.0
+FRICTION = 200.0
+AIR_ACCEL = 300.0
+AIR_DRAG = 1.0
+JUMP_VELOCITY = -450.0
+GRAVITY = 900.0
+MAX_FALL = 1500.0
+WALL_SLIDE_SPEED = 400.0
+WALL_SLIDE_accel = 250.0
+WATER_GRAVITY = 500.0
+DASH_SPEED = 400.0
+DRIFT_MIN_SPEED = 600.0
+DRIFT_EXIT_BOOST = 1.0
+DIVE_SPEED = 400.0
+TIME_SCALE = 1.5
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1199008200]
+ignore_rotation = false
+zoom = Vector2(1.5, 1.5)
+limit_enabled = false
+editor_draw_limits = true
+editor_draw_drag_margin = true
+script = SubResource("GDScript_4flbx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1978322562]
+shape = SubResource("CapsuleShape2D_onrkg")
+
+[node name="wall_check_right" type="RayCast2D" parent="CollisionShape2D" unique_id=1462866070]
+position = Vector2(-0.5, -10)
+target_position = Vector2(-7, 0)
+
+[node name="wall_check_left" type="RayCast2D" parent="CollisionShape2D" unique_id=1355714117]
+position = Vector2(-0.5, -10)
+target_position = Vector2(7, 0)
+
+[node name="Ceiling_R" type="RayCast2D" parent="CollisionShape2D" unique_id=2089809039]
+position = Vector2(3.5, -8)
+target_position = Vector2(0, -3)
+
+[node name="Ceiling_L" type="RayCast2D" parent="CollisionShape2D" unique_id=1611454597]
+position = Vector2(-4.5, -8)
+target_position = Vector2(0, -3)
+
+[node name="SlopecastR" type="RayCast2D" parent="CollisionShape2D" unique_id=1113687396]
+position = Vector2(0, -8)
+target_position = Vector2(0, 22)
+
+[node name="Dwall_check_left" type="RayCast2D" parent="CollisionShape2D" unique_id=315976927]
+position = Vector2(-0.5, 10)
+target_position = Vector2(7, 0)
+
+[node name="Dwall_check_right" type="RayCast2D" parent="CollisionShape2D" unique_id=1105153935]
+position = Vector2(-0.5, 10)
+target_position = Vector2(-7, 0)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2078175759]
+texture_filter = 1
+position = Vector2(0, -2.3841858e-07)
+scale = Vector2(0.05, 0.05)
+sprite_frames = SubResource("SpriteFrames_n7ghd")
+animation = &"dash"
+autoplay = "idle"
+frame_progress = 0.14951463
+offset = Vector2(0, -80)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1647217525]
+visible = false
+
+[node name="Healthbar" parent="CanvasLayer" unique_id=1817898379 instance=ExtResource("1_wu7mp")]
+
+[node name="coincounter" parent="CanvasLayer" unique_id=1185564886 instance=ExtResource("2_60y4r")]
+anchors_preset = 15
+anchor_left = 0.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

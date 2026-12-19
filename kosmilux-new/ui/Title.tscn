@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bi6gcdgdmfx42"]
+
+[ext_resource type="Script" uid="uid://c4mtf8hc3j26u" path="res://ui/title.gd" id="1_ax32a"]
+[ext_resource type="Theme" uid="uid://76h3n8y1yyr7" path="res://ui/new_theme.tres" id="1_c0dwi"]
+[ext_resource type="AudioStream" uid="uid://cbacanp1dagu4" path="res://sound/Music/Places, Everyone! - Kosmilux Original Soundtrack.mp3" id="2_wvx5a"]
+[ext_resource type="Script" uid="uid://bmnfvbkg1f1nq" path="res://ui/main_menu_input.gd" id="3_rg4ux"]
+[ext_resource type="Texture2D" uid="uid://du62mgy2hsj4v" path="res://assets/UI/IMG_5113.png" id="5_wvx5a"]
+[ext_resource type="Texture2D" uid="uid://ccvfk6840wyha" path="res://assets/MISC/Menu/MainMenuBG.png" id="7_8ys5w"]
+
+[node name="TitleScreen" type="Control" unique_id=1099298811]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -2.0
+offset_right = 1148.0
+offset_bottom = 648.0
+size_flags_horizontal = 6
+size_flags_vertical = 6
+mouse_filter = 2
+script = ExtResource("1_ax32a")
+current_theme = ExtResource("2_wvx5a")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1154042599]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.34347826
+anchor_top = 0.5925926
+anchor_right = 0.65652174
+anchor_bottom = 0.81790125
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("1_c0dwi")
+script = ExtResource("3_rg4ux")
+metadata/_edit_use_anchors_ = true
+
+[node name="Start" type="Button" parent="VBoxContainer" unique_id=1363811377]
+layout_mode = 2
+text = "File Select
+"
+
+[node name="Options" type="Button" parent="VBoxContainer" unique_id=1470530312]
+layout_mode = 2
+text = "Options"
+
+[node name="Quit" type="Button" parent="VBoxContainer" unique_id=1904934512]
+layout_mode = 2
+text = "Quit"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1146754723]
+texture_filter = 1
+position = Vector2(576.20245, 195.75002)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("5_wvx5a")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=925291048]
+z_index = -4
+position = Vector2(586.00006, 287.99997)
+scale = Vector2(0.38909876, 0.32847223)
+texture = ExtResource("7_8ys5w")

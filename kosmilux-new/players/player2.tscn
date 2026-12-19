@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://bea558noe02pm"]
+
+[ext_resource type="Script" uid="uid://llrtphpi7hpb" path="res://players/player2.gd" id="1_3r5ht"]
+[ext_resource type="Texture2D" uid="uid://c4uqqk67q4l1e" path="res://icon.svg" id="2_rxw6i"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sxutr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_rxw6i")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_rxw6i")
+}],
+"loop": 1,
+"name": &"idleanim",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_rxw6i")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_rxw6i")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_rxw6i")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_b0vwk"]
+a = Vector2(0, -4.76837e-07)
+b = Vector2(0, -15)
+
+[node name="Player" type="CharacterBody2D" unique_id=1114989174]
+floor_constant_speed = true
+floor_block_on_wall = false
+floor_max_angle = 1.55334
+floor_snap_length = 12.0
+safe_margin = 0.16
+script = ExtResource("1_3r5ht")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=683923642]
+position = Vector2(2.3841858e-07, -5)
+scale = Vector2(0.119140625, 0.119140625)
+sprite_frames = SubResource("SpriteFrames_sxutr")
+animation = &"jump"
+autoplay = "idle"
+offset = Vector2(0, -23.8)
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=2102058453]
+position = Vector2(0, -9.53674e-07)
+shape = SubResource("SegmentShape2D_b0vwk")
+
+[node name="Raycast" type="RayCast2D" parent="Collision" unique_id=1748557305]
+position = Vector2(0, 9.53674e-07)
+target_position = Vector2(0, 4)
+
+[node name="WallCast" type="RayCast2D" parent="Collision" unique_id=1272016309]
+position = Vector2(0, -9)
+target_position = Vector2(5, 0)
+hit_from_inside = true
+
+[node name="ControlLockTimer" type="Timer" parent="." unique_id=70671418]
+wait_time = 0.5
+one_shot = true
+
+[node name="IdleTimer" type="Timer" parent="." unique_id=2100055941]
+wait_time = 3.0
+one_shot = true
+
+[node name="JumpBufferTimer" type="Timer" parent="." unique_id=572050525]
+wait_time = 0.1
+one_shot = true
+
+[node name="CoyoteTimer" type="Timer" parent="." unique_id=1650088362]
+wait_time = 0.2
+one_shot = true
+
+[connection signal="timeout" from="ControlLockTimer" to="." method="_on_control_lock_timer_timeout"]
+[connection signal="timeout" from="IdleTimer" to="." method="_on_idle_timer_timeout"]
+[connection signal="timeout" from="JumpBufferTimer" to="." method="_on_jump_buffer_timer_timeout"]
+[connection signal="timeout" from="CoyoteTimer" to="." method="_on_coyote_timer_timeout"]
