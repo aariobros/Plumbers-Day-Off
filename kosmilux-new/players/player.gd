@@ -25,12 +25,15 @@ var is_dead := false
 @export var SPEED_LIMIT := 960.0
 
 
-@export_group("accels / drags")
+@export_group("accels - drags")
 @export var ACCEL := 168.75
 @export var DECEL := 1800.0
+@export var DECEL_OVER_TIME := 1.7
 @export var FRICTION := 168.75
 @export var AIR_ACCEL := 337.5
 @export var AIR_DRAG := 300.0
+@export var AIR_DECEL := 1400.0
+@export var AIR_DECEL_OVER_TIME := 2.0
 
 
 @export_group("Water")
@@ -162,6 +165,9 @@ var in_water := false
 
 var original_collision_layer := 1
 var original_collision_mask := 1
+
+var drift_vel_storage := 0.0
+
 #endregion
 
 @onready var camera: Camera2D = $Camera2D
@@ -509,27 +515,25 @@ func _state_ground(delta: float) -> void:
 		var dir := signf(move)
 
 		if Gvelocity.x != 0.0 and sign(Gvelocity.x) != dir:
-			print("vel", Gvelocity.x, "dir ", dir)
+			print("vel ", Gvelocity.x, " dir ", dir, " accel ", )
 			if absf(Gvelocity.x) >= DRIFT_MIN_SPEED and not in_water:
 				drift_dir = int(dir)
 				facing = drift_dir
+				drift_vel_storage = abs(Gvelocity.x)
 				_change_state(State.DRIFT)
 				print("drift")
 				return
 
-			Gvelocity.x += dir * (DECEL / water_mult) * delta
-			if signf(Gvelocity.x) == dir:
-				Gvelocity.x = dir * 30.0
-			if absf(Gvelocity.x) < 240.0:
-				facing = int(dir)
+			Gvelocity.x = move_toward(Gvelocity.x, TOP_SPEED  * move, (DECEL )* delta * DECEL_OVER_TIME)
+			#if signf(Gvelocity.x) == dir:
+				#Gvelocity.x = dir * 30.0
+			#if absf(Gvelocity.x) < 240.0:
+				#facing = int(dir)
 		else:
 			facing = int(dir)
-			if absf(Gvelocity.x) < top_speed:
-				Gvelocity.x = clampf(
-					Gvelocity.x + dir * (_get_accel() / water_mult) * delta,
-					-top_speed,
-					top_speed
-				)
+			if abs(Gvelocity.x) < top_speed:
+				Gvelocity.x = move_toward(Gvelocity.x, TOP_SPEED * move, _get_accel() * delta)
+			print(TOP_SPEED, move)
 	else:
 		Gvelocity.x = move_toward(
 			Gvelocity.x,
@@ -562,7 +566,7 @@ func _state_ground(delta: float) -> void:
 	#print(Gvelocity.x, " gvel")
 
 
-func _state_drift(_delta: float) -> void:
+func _state_drift(delta: float) -> void:
 	if not _try_stick():
 		_detach_from_ground()
 		return
@@ -579,15 +583,12 @@ func _state_drift(_delta: float) -> void:
 		return
 
 	Gvelocity.x += SLOPE_FACTOR * tangent.y * get_physics_process_delta_time()
-	Gvelocity.x = move_toward(
-		Gvelocity.x,
-		drift_dir * TOP_SPEED,
-		DRIFT_TURN_ACCEL * get_physics_process_delta_time()
-	)
+	Gvelocity.x = move_toward(Gvelocity.x, TOP_SPEED  * drift_dir, (DRIFT_TURN_ACCEL )* delta * DECEL_OVER_TIME)
 	Gvelocity.x = clampf(Gvelocity.x, -SPEED_LIMIT, SPEED_LIMIT)
 
 	if Gvelocity.x * drift_dir >= DRIFT_EXIT_SPEED:
-		Gvelocity.x = drift_dir * TOP_SPEED * DRIFT_EXIT_BOOST
+		Gvelocity.x = drift_dir * drift_vel_storage
+		print("drift exit")
 		_change_state(State.GROUND)
 		return
 
@@ -635,16 +636,18 @@ func _state_air(delta: float) -> void:
 				_change_state(State.WALL)
 			return
 
-	if wall_jump_lockout <= 0.0 and move != 0.0:
-		if absf(velocity.x) < TOP_SPEED or signf(move) != signf(velocity.x):
-			velocity.x = move_toward(
+	if move * velocity.x < 0:
+		velocity.x = move_toward(velocity.x, TOP_SPEED  * move, (AIR_DECEL )* delta * AIR_DECEL_OVER_TIME)
+	else:
+		
+		velocity.x = move_toward(
 				velocity.x,
 				move * TOP_SPEED,
 				_get_accel() * delta
 			)
 
-	if velocity.y < 0.0 and velocity.y > JUMP_RELEASE_VELOCITY:
-		velocity.x *= pow(AIR_DRAG, delta * 60.0 * TIME_SCALE)
+	#if velocity.y < 0.0 and velocity.y > JUMP_RELEASE_VELOCITY:
+		#velocity.x *= pow(AIR_DRAG, delta * 60.0 * TIME_SCALE)
 
 	if Input.is_action_just_pressed("dive"):
 		_change_state(State.DIVE)
@@ -1290,11 +1293,13 @@ func _handle_player_rotation(snap: bool = false) -> void:
 func _get_accel() -> float:
 	var accel: float
 	if current_state in [State.GROUND, State.DRIFT]:
-		accel = ACCEL * (TOP_SPEED/ Gvelocity.x)
+		accel = ACCEL * (1  - abs(Gvelocity.x)/ TOP_SPEED)
 #region aeral states -----------------------------------------------------------------------------------------
 	elif current_state in [State.AIR]:
 		if abs(velocity.x) > TOP_SPEED:
 			accel = AIR_DRAG
+		else:
+			accel = AIR_ACCEL * (1  - abs(velocity.x)/ TOP_SPEED)
 	
 #endregion
 
