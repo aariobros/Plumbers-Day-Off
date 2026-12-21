@@ -248,7 +248,6 @@ func _apply_time_scale(k: float) -> void:
 	WATER_BRESTSTROKE_FORCE *= k
 	DASH_SPEED *= k
 	DASH_EXIT_SPEED *= k
-	print(k, " ", DIVE_SPEED )
 	DIVE_SPEED *= k
 	
 	DRIFT_MIN_SPEED *= k
@@ -423,7 +422,8 @@ func _physics_process(delta: float) -> void:
 		State.WALL,
 		State.GROUND,
 		State.DRIFT,
-		State.DASH
+		State.DASH,
+		State.LEDGE_GRAB
 	]:
 		var gravity := WATER_GRAVITY if in_water else GRAVITY
 		velocity.y += gravity * delta if velocity.y < MAX_FALL else MAX_FALL
@@ -495,13 +495,13 @@ func _physics_process(delta: float) -> void:
 #region ---------- states ----------
 func _state_ground(delta: float) -> void:
 	
-	if not _try_stick():
+	if not _try_stick() or  ground_lock_timer > 0.0 and abs(sprite.rotation_degrees) > 89:
 		_detach_from_ground()
 		return
 
 	_handle_player_rotation()
 
-	var move := 0.0 if ground_lock_timer > 0.0 else Input.get_axis("left", "right")
+	var move := Input.get_axis("left", "right")
 	var floor_normal := get_floor_normal()
 	var tangent := Vector2(-floor_normal.y, floor_normal.x)
 	slopeangle = tangent.angle()
@@ -524,7 +524,7 @@ func _state_ground(delta: float) -> void:
 				print("drift")
 				return
 
-			Gvelocity.x = move_toward(Gvelocity.x, TOP_SPEED  * move, (DECEL )* delta * DECEL_OVER_TIME)
+			Gvelocity.x = move_toward(Gvelocity.x, TOP_SPEED  * dir, (DECEL )* delta * DECEL_OVER_TIME)
 			#if signf(Gvelocity.x) == dir:
 				#Gvelocity.x = dir * 30.0
 			#if absf(Gvelocity.x) < 240.0:
@@ -533,7 +533,7 @@ func _state_ground(delta: float) -> void:
 			facing = int(dir)
 			if abs(Gvelocity.x) < top_speed:
 				Gvelocity.x = move_toward(Gvelocity.x, TOP_SPEED * move, _get_accel() * delta)
-			print(TOP_SPEED, move)
+			#print(TOP_SPEED, move)
 	else:
 		Gvelocity.x = move_toward(
 			Gvelocity.x,
@@ -714,10 +714,11 @@ func _state_dive(_delta: float) -> void:
 
 
 func _state_wall(delta: float) -> void:
+	var bellow_ledge := bool(int(wall_check_left.is_colliding())+ int(wall_check_right.is_colliding()))
 	var wall_dir := _get_wall_direction()
 	var move := Input.get_axis("left", "right")
 	var norm := last_wall_normal.normalized()
-
+	
 	if norm == Vector2.ZERO or (
 		not _has_wall_contact()
 	):
@@ -741,8 +742,9 @@ func _state_wall(delta: float) -> void:
 			WALL_SLIDE_accel  * delta
 		)
 
-		if wall_dir == 0 and velocity.y > -100.0:
+		if not bellow_ledge and velocity.y > -100.0:
 			_change_state(State.LEDGE_GRAB)
+			print("ledgers")
 			return
 
 	# Never add horizontal velocity into the wall.
@@ -837,28 +839,31 @@ func _state_backflip(_delta: float) -> void:
 
 
 func _state_ledge_grab(_delta: float) -> void:
+	var bellow_ledge := bool(int(wall_check_left.is_colliding())+ int(wall_check_right.is_colliding()))
 	var wall_dir := _get_wall_direction()
 	var move := Input.get_axis("left", "right")
-
+	print("ledging")
 	if not _has_wall_contact() and wall_grace_timer <= 0.0:
 		ledge_lock = false
 		_change_state(State.AIR)
 		return
 
-	if ledge_lock:
-		velocity = Vector2.ZERO
+	#if ledge_lock: 
+	velocity = Vector2.ZERO
 
 	facing = int(signf(-last_wall_normal.x))
 
-	if velocity.y > -100.0 and wall_dir != 0:
-		if not ledge_lock:
-			global_position.y -= 15.0
+	if velocity.y > -100.0 and bellow_ledge:
+		if ledge_lock == false:
+			#global_position.y -= 15.0
 			ledge_lock = true
 		else:
 			_change_state(State.WALL)
+			print("wallers")
 			return
 
 	if move != 0.0 and signf(move) == signf(last_wall_normal.x):
+		print("airrers")
 		_change_state(State.AIR)
 		facing = int(signf(move))
 		velocity.x = WALK_SPEED * move
@@ -870,6 +875,7 @@ func _state_ledge_grab(_delta: float) -> void:
 		and signf(move) == signf(-last_wall_normal.x)
 	):
 		velocity.y = ledge_up_pull
+		print("pullers")
 		_change_state(State.LEDGE_PULL)
 		return
 
@@ -878,9 +884,11 @@ func _state_ledge_grab(_delta: float) -> void:
 		jump_buffer_timer = 0.0
 		velocity.x = last_wall_normal.x * ledge_exit_vel
 		_change_state(State.LEDGE_JUMP)
+		print("jumpers")
 		return
 
 	if is_on_floor():
+		print("floores")
 		_change_state(State.GROUND)
 		return
 

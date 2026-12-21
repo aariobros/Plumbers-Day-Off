@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://fab2tv521q3p"]
+
+[ext_resource type="Script" uid="uid://bpbr0dmnyg1nn" path="res://ui/music bookmark.gd" id="1_1od3r"]
+[ext_resource type="Texture2D" uid="uid://cd2c0j2tf44nt" path="res://assets/UI/music bookmark.png" id="2_1od3r"]
+[ext_resource type="AudioStream" uid="uid://dvp61wl08ov3g" path="res://sound/Music/the sexy zap.mp3" id="2_xbhc5"]
+[ext_resource type="Script" uid="uid://eki1gtfi3wke" path="res://ui/music vinyl.gd" id="3_xbhc5"]
+
+[sub_resource type="Theme" id="Theme_i0ism"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kc8pj"]
+atlas = ExtResource("2_1od3r")
+region = Rect2(0, 48, 72, 16.5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ry7xg"]
+texture = SubResource("AtlasTexture_kc8pj")
+texture_margin_left = 30.0
+texture_margin_top = 1.0
+texture_margin_right = 16.0
+texture_margin_bottom = 1.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wyeb1"]
+atlas = ExtResource("2_1od3r")
+region = Rect2(37, 7, 16, 16)
+
+[sub_resource type="Animation" id="Animation_kp2jb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PanelContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 40)]
+}
+
+[sub_resource type="Animation" id="Animation_1od3r"]
+resource_name = "coming in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PanelContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-300, 40), Vector2(0, 40)]
+}
+
+[sub_resource type="Animation" id="Animation_xbhc5"]
+resource_name = "coming out"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PanelContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.3, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 40), Vector2(-300, 40)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xbhc5"]
+_data = {
+&"RESET": SubResource("Animation_kp2jb"),
+&"coming in": SubResource("Animation_1od3r"),
+&"coming out": SubResource("Animation_xbhc5")
+}
+
+[node name="Music_bookmark" type="CanvasLayer" unique_id=1473875604]
+script = ExtResource("1_1od3r")
+current_theme = ExtResource("2_xbhc5")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1106101000]
+texture_filter = 1
+offset_top = 40.0
+offset_right = 230.0
+offset_bottom = 73.0
+theme = SubResource("Theme_i0ism")
+theme_override_styles/panel = SubResource("StyleBoxTexture_ry7xg")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer" unique_id=812038652]
+layout_mode = 2
+draw_focus_border = true
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/ScrollContainer" unique_id=798711447]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/ScrollContainer/HBoxContainer" unique_id=2113553657]
+layout_mode = 2
+text = "now playing: sjfeksdfjkdslnFLKFK<"
+
+[node name="Sprite2D" type="Sprite2D" parent="PanelContainer" unique_id=74631621]
+position = Vector2(15, 15)
+scale = Vector2(1.5, 1.5)
+texture = SubResource("AtlasTexture_wyeb1")
+script = ExtResource("3_xbhc5")
+strength = 1.0
+smoothness = 12.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1327803071]
+libraries/ = SubResource("AnimationLibrary_xbhc5")

@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://kh83k6g3dgt4"]
+
+[sub_resource type="ExternalTexture" id="ExternalTexture_m7m8s"]
+
+[sub_resource type="ExternalTexture" id="ExternalTexture_l1tth"]
+
+[sub_resource type="ExternalTexture" id="ExternalTexture_kf60k"]
+
+[sub_resource type="ExternalTexture" id="ExternalTexture_i0ism"]
+
+[sub_resource type="ExternalTexture" id="ExternalTexture_kc8pj"]
+
+[sub_resource type="ExternalTexture" id="ExternalTexture_ry7xg"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=17838877]
+
+[node name="left" type="TouchScreenButton" parent="." unique_id=882458028]
+position = Vector2(41, 292)
+scale = Vector2(0.6796875, 1)
+texture_normal = SubResource("ExternalTexture_m7m8s")
+passby_press = true
+action = "left"
+
+[node name="right" type="TouchScreenButton" parent="." unique_id=1917545373]
+position = Vector2(339, 295)
+scale = Vector2(0.6210938, 1)
+texture_normal = SubResource("ExternalTexture_l1tth")
+passby_press = true
+action = "right"
+
+[node name="up" type="TouchScreenButton" parent="." unique_id=904272264]
+position = Vector2(150, 235)
+scale = Vector2(1, 0.375)
+texture_normal = SubResource("ExternalTexture_kf60k")
+passby_press = true
+action = "up"
+
+[node name="down" type="TouchScreenButton" parent="." unique_id=2048640947]
+position = Vector2(153, 496)
+scale = Vector2(1, 0.3984375)
+texture_normal = SubResource("ExternalTexture_i0ism")
+passby_press = true
+action = "down"
+
+[node name="jump" type="TouchScreenButton" parent="." unique_id=1637522517]
+position = Vector2(976, 461)
+scale = Vector2(0.5078125, 0.484375)
+texture_normal = SubResource("ExternalTexture_kc8pj")
+action = "jump"
+
+[node name="dash" type="TouchScreenButton" parent="." unique_id=1716455069]
+position = Vector2(872.00006, 472)
+scale = Vector2(0.28906232, 0.3593751)
+texture_normal = SubResource("ExternalTexture_ry7xg")
+action = "dive"
+visibility_mode = 1
